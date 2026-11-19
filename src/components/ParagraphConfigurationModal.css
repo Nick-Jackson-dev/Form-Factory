@@ -147,3 +147,106 @@
   margin-top: 1rem;
   color: #b42318;
 }
+
+.form-dataset-modal {
+  width: min(760px, 100%);
+}
+
+.form-dataset-name,
+.form-dataset-category,
+.form-dataset-choices,
+.form-dataset-order {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.form-dataset-name input,
+.form-dataset-category select,
+.form-dataset-order input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.form-dataset-choices,
+.form-dataset-order {
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.form-dataset-choices legend,
+.form-dataset-order legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.form-dataset-choices label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.form-dataset-order ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.form-dataset-order li {
+  padding-left: 0.25rem;
+}
+
+.form-dataset-position {
+  display: block;
+  font-weight: 600;
+}
+
+.form-dataset-order li label {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.form-dataset-reorder {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.form-dataset-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.form-dataset-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.form-dataset-card h3 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.form-dataset-card > p {
+  margin-top: 0.25rem;
+}
+
+.form-dataset-card > button {
+  margin-top: 0.75rem;
+}
+
+.form-dataset-card ol {
+  margin-bottom: 0;
+}
