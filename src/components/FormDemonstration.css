@@ -1,0 +1,98 @@
+.form-demonstration,
+.form-generated-output {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  scroll-margin-top: 1rem;
+}
+
+.form-demonstration > h3 {
+  color: var(--text-h);
+}
+
+.demonstration-group,
+.generated-group {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.demonstration-group > legend,
+.generated-group > legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.demonstration-paragraph {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.demonstration-paragraph:last-child {
+  border-bottom: 0;
+}
+
+.demonstration-paragraph h4 {
+  margin: 0;
+  color: var(--text-h);
+}
+
+.demonstration-answer {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.demonstration-answer > p {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.demonstration-answer input,
+.demonstration-answer textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.demonstration-radio {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.demonstration-radio legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.demonstration-radio > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demonstration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.generated-paragraph-text {
+  margin: 0;
+  white-space: pre-wrap;
+}

@@ -1,85 +1,10 @@
 [
   {
-    "id": "243aba19-d2e1-4b31-a0aa-6f4418f8f374",
-    "name": "Test 1 Radio",
-    "category": "Corporate",
-    "createdAt": "2026-11-19T04:33:15.075Z",
-    "updatedAt": "2026-11-19T04:38:31.579Z",
-    "paragraphs": [
-      {
-        "paragraph": "This is {{a single}} paragrpah.",
-        "title": "Test1",
-        "author": "Nick",
-        "date": "2026-11-17",
-        "tags": [
-          "git",
-          "test"
-        ],
-        "id": "Test1",
-        "isConfigured": true,
-        "inputFields": [
-          {
-            "start": 8,
-            "end": 20,
-            "text": "a single",
-            "question": "how many?",
-            "formData": {
-              "type": "text",
-              "label": "how Many",
-              "required": true
-            }
-          }
-        ],
-        "groupName": "General",
-        "order": 0
-      },
-      {
-        "paragraph": "This one paragraph will be of type {{type}}. It will have {{number}} options.",
-        "title": "radio",
-        "author": "",
-        "date": "",
-        "tags": "radio",
-        "id": "radio",
-        "isConfigured": true,
-        "inputFields": [
-          {
-            "start": 35,
-            "end": 43,
-            "text": "type",
-            "question": "type",
-            "formData": {
-              "type": "radio",
-              "label": "type",
-              "required": true,
-              "options": [
-                "radio",
-                "text",
-                "third"
-              ]
-            }
-          },
-          {
-            "start": 58,
-            "end": 68,
-            "text": "number",
-            "question": "number",
-            "formData": {
-              "type": "number",
-              "label": "number",
-              "required": true,
-              "options": []
-            }
-          }
-        ],
-        "groupName": "General",
-        "order": 1
-      }
-    ]
-  },
-  {
     "id": "3cd8822c-7c7f-4338-9fc6-6effa89ab2cc",
     "name": "multiple dynamics test1 diff group",
+    "category": "Local Office",
     "createdAt": "2026-11-19T04:33:50.491Z",
+    "updatedAt": "2026-11-19T04:51:03.591Z",
     "paragraphs": [
       {
         "paragraph": "This is {{a single}} paragrpah.",

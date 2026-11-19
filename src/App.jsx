@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { CreateParagraphForm } from "./components/CreateParagraphForm";
+import FormDemonstration from "./components/FormDemonstration";
 import FormDatasetModal from "./components/FormDatasetModal";
 
 import "./App.css";
@@ -10,11 +11,15 @@ function App() {
   const [paragraphs, setParagraphs] = useState([]);
   const [paragraphsLoading, setParagraphsLoading] = useState(true);
   const [paragraphsError, setParagraphsError] = useState("");
+  const [paragraphDeleteError, setParagraphDeleteError] = useState("");
   const [datasets, setDatasets] = useState([]);
   const [datasetsLoading, setDatasetsLoading] = useState(true);
   const [datasetsError, setDatasetsError] = useState("");
+  const [datasetDeleteError, setDatasetDeleteError] = useState("");
+  const [deletingDatasetId, setDeletingDatasetId] = useState(null);
   const [showDatasetModal, setShowDatasetModal] = useState(false);
   const [editingDataset, setEditingDataset] = useState(null);
+  const [demonstration, setDemonstration] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -103,6 +108,76 @@ function App() {
     );
   };
 
+  const deleteParagraph = async (paragraph) => {
+    if (
+      !window.confirm(
+        `Delete the paragraph "${paragraph.title}"? Form datasets using it will be marked out of date.`,
+      )
+    ) {
+      return;
+    }
+
+    setParagraphDeleteError("");
+    try {
+      const response = await fetch("/api/paragraphs", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: paragraph.id }),
+      });
+
+      if (!response.ok) {
+        const { error } = await response.json();
+        throw new Error(error || "Unable to delete paragraph.");
+      }
+
+      setParagraphs((currentParagraphs) =>
+        currentParagraphs.filter((item) => item.id !== paragraph.id),
+      );
+    } catch (error) {
+      setParagraphDeleteError(
+        error instanceof Error ? error.message : "Unable to delete paragraph.",
+      );
+    }
+  };
+
+  const deleteDataset = async (dataset) => {
+    if (!window.confirm(`Delete the form dataset "${dataset.name}"?`)) {
+      return;
+    }
+
+    setDatasetDeleteError("");
+    setDeletingDatasetId(dataset.id);
+    try {
+      const response = await fetch("/api/datasets", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: dataset.id }),
+      });
+
+      if (!response.ok) {
+        const { error } = await response.json();
+        throw new Error(error || "Unable to delete form dataset.");
+      }
+
+      setDatasets((currentDatasets) =>
+        currentDatasets.filter((item) => item.id !== dataset.id),
+      );
+      setDemonstration((current) =>
+        current?.dataset.id === dataset.id ? null : current,
+      );
+    } catch (error) {
+      setDatasetDeleteError(
+        error instanceof Error
+          ? error.message
+          : "Unable to delete form dataset.",
+      );
+    } finally {
+      setDeletingDatasetId(null);
+    }
+  };
+
+  const paragraphIds = new Set(paragraphs.map((paragraph) => paragraph.id));
+
   return (
     <>
       <h1>Form Factory</h1>
@@ -138,7 +213,11 @@ function App() {
             <ParagraphList
               paragraphList={paragraphs}
               onParagraphUpdated={saveParagraphConfiguration}
+              onParagraphDeleted={deleteParagraph}
             />
+          )}
+          {paragraphDeleteError && (
+            <p role="alert">{paragraphDeleteError}</p>
           )}
         </div>
       </section>
@@ -158,6 +237,7 @@ function App() {
           Create a form dataset
         </button>
         {datasetsError && <p role="alert">{datasetsError}</p>}
+        {datasetDeleteError && <p role="alert">{datasetDeleteError}</p>}
         {datasetsLoading ? (
           <p>Loading form datasets...</p>
         ) : datasets.length === 0 ? (
@@ -167,6 +247,14 @@ function App() {
             {datasets.map((dataset) => (
               <article className="form-dataset-card" key={dataset.id}>
                 <h3>{dataset.name}</h3>
+                {dataset.paragraphs.some(
+                  (paragraph) => !paragraphIds.has(paragraph.id),
+                ) && (
+                  <p className="form-dataset-out-of-date" role="status">
+                    Out of date: one or more paragraphs in this dataset have
+                    been deleted.
+                  </p>
+                )}
                 <p>Category: {dataset.category || "Not set"}</p>
                 <ol>
                   {dataset.paragraphs.map((paragraph) => (
@@ -186,6 +274,26 @@ function App() {
                   }}
                 >
                   Edit / overwrite
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteDataset(dataset)}
+                  disabled={deletingDatasetId === dataset.id}
+                >
+                  {deletingDatasetId === dataset.id
+                    ? "Deleting..."
+                    : "Delete dataset"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDemonstration((current) => ({
+                      dataset,
+                      version: (current?.version ?? 0) + 1,
+                    }))
+                  }
+                >
+                  Demonstrate
                 </button>
               </article>
             ))}
@@ -214,6 +322,11 @@ function App() {
           }}
         />
       )}
+
+      <FormDemonstration
+        key={demonstration?.version ?? "empty"}
+        dataset={demonstration?.dataset ?? null}
+      />
     </>
   );
 }

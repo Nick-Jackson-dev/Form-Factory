@@ -1,30 +1,5 @@
 [
   {
-    "paragraph": "This is {{a single}} paragrpah.",
-    "title": "Test1",
-    "author": "Nick",
-    "date": "2026-11-17",
-    "tags": [
-      "git",
-      "test"
-    ],
-    "id": "Test1",
-    "isConfigured": true,
-    "inputFields": [
-      {
-        "start": 8,
-        "end": 20,
-        "text": "a single",
-        "question": "how many?",
-        "formData": {
-          "type": "text",
-          "label": "how Many",
-          "required": true
-        }
-      }
-    ]
-  },
-  {
     "paragraph": "holt shit that car alarm be going {{off}}.\n\nand there are line breaks",
     "title": "test2",
     "author": "bob",

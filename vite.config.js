@@ -66,9 +66,13 @@ const datasetsApi = {
         return
       }
 
-      if (req.method !== 'POST' && req.method !== 'PUT') {
+      if (
+        req.method !== 'POST' &&
+        req.method !== 'PUT' &&
+        req.method !== 'DELETE'
+      ) {
         res.statusCode = 405
-        res.setHeader('Allow', 'GET, POST, PUT')
+        res.setHeader('Allow', 'GET, POST, PUT, DELETE')
         res.end()
         return
       }
@@ -80,6 +84,36 @@ const datasetsApi = {
         }
 
         const payload = JSON.parse(Buffer.concat(chunks).toString())
+        if (req.method === 'DELETE') {
+          if (!payload || typeof payload.id !== 'string') {
+            res.statusCode = 400
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: 'Provide a form dataset ID.' }))
+            return
+          }
+
+          const datasets = JSON.parse(await readFile(datasetsPath, 'utf8'))
+          if (!Array.isArray(datasets)) {
+            throw new Error('Dataset data must be a JSON array.')
+          }
+          const datasetIndex = datasets.findIndex(
+            (dataset) => dataset.id === payload.id,
+          )
+          if (datasetIndex === -1) {
+            res.statusCode = 404
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: 'Form dataset not found.' }))
+            return
+          }
+
+          datasets.splice(datasetIndex, 1)
+          await writeFile(datasetsPath, `${JSON.stringify(datasets, null, 2)}\n`)
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ success: true }))
+          return
+        }
+
         if (
           !isValidDataset(payload) ||
           (req.method === 'PUT' && typeof payload.id !== 'string')
@@ -172,9 +206,13 @@ const paragraphsApi = {
         return
       }
 
-      if (req.method !== 'POST' && req.method !== 'PUT') {
+      if (
+        req.method !== 'POST' &&
+        req.method !== 'PUT' &&
+        req.method !== 'DELETE'
+      ) {
         res.statusCode = 405
-        res.setHeader('Allow', 'GET, POST, PUT')
+        res.setHeader('Allow', 'GET, POST, PUT, DELETE')
         res.end()
         return
       }
@@ -192,10 +230,41 @@ const paragraphsApi = {
           res.end(JSON.stringify({ error: 'Request body must be a paragraph object.' }))
           return
         }
+        if (
+          req.method === 'DELETE' &&
+          (typeof paragraph.id !== 'string' || paragraph.id.length === 0)
+        ) {
+          res.statusCode = 400
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: 'Provide a paragraph ID.' }))
+          return
+        }
 
         const paragraphs = JSON.parse(await readFile(paragraphsPath, 'utf8'))
         if (!Array.isArray(paragraphs)) {
           throw new Error('Paragraph data must be a JSON array.')
+        }
+
+        if (req.method === 'DELETE') {
+          const paragraphIndex = paragraphs.findIndex(
+            (existing) => existing.id === paragraph.id,
+          )
+          if (paragraphIndex === -1) {
+            res.statusCode = 404
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: 'Paragraph not found.' }))
+            return
+          }
+
+          paragraphs.splice(paragraphIndex, 1)
+          await writeFile(
+            paragraphsPath,
+            `${JSON.stringify(paragraphs, null, 2)}\n`,
+          )
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ success: true }))
+          return
         }
 
         if (req.method === 'POST') {

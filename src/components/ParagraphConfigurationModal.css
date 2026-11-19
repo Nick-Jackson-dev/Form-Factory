@@ -243,6 +243,11 @@
   margin-top: 0.25rem;
 }
 
+.form-dataset-card > .form-dataset-out-of-date {
+  color: #b45309;
+  font-weight: 600;
+}
+
 .form-dataset-card > button {
   margin-top: 0.75rem;
 }

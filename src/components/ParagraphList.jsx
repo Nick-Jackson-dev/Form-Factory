@@ -2,17 +2,23 @@ import { useState } from "react";
 import TableHeaderSortable from "./TableHeaderSortable";
 import ParagraphConfigurationModal from "./ParagraphConfigurationModal";
 
-export default function ParagraphList({ paragraphList, onParagraphUpdated }) {
+export default function ParagraphList({
+  paragraphList,
+  onParagraphUpdated,
+  onParagraphDeleted,
+}) {
   const tableHeaders = [
     { title: "ID", hide: false },
     { title: "Title", hide: false },
     { title: "Text", hide: false },
     { title: "Tags", hide: false },
     { title: "Configured", hide: false },
+    { title: "Actions", hide: false },
   ];
 
   const [selectedParagraphId, setSelectedParagraphId] = useState(null);
   const [showConfigurationModal, setShowConfigurationModal] = useState(false);
+  const [deletingParagraphId, setDeletingParagraphId] = useState(null);
   const selectedParagraph = paragraphList.find(
     (paragraph) => paragraph.id === selectedParagraphId,
   );
@@ -44,6 +50,25 @@ export default function ParagraphList({ paragraphList, onParagraphUpdated }) {
                     paragraph.inputFields.length > 0))
                   ? "Configured"
                   : "Not configured"}
+              </td>
+              <td>
+                <button
+                  type="button"
+                  disabled={deletingParagraphId === paragraph.id}
+                  onClick={async (event) => {
+                    event.stopPropagation();
+                    setDeletingParagraphId(paragraph.id);
+                    try {
+                      await onParagraphDeleted(paragraph);
+                    } finally {
+                      setDeletingParagraphId(null);
+                    }
+                  }}
+                >
+                  {deletingParagraphId === paragraph.id
+                    ? "Deleting..."
+                    : "Delete"}
+                </button>
               </td>
             </tr>
           ))}
