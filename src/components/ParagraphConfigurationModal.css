@@ -1,0 +1,149 @@
+.paragraph-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.paragraph-table th,
+.paragraph-table td {
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.paragraph-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.paragraph-table tbody tr:hover {
+  background: var(--accent-bg);
+}
+
+.paragraph-table tbody tr.active {
+  background: var(--accent-bg);
+}
+
+.paragraph-actions,
+.paragraph-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.paragraph-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: rgb(0 0 0 / 55%);
+}
+
+.paragraph-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.paragraph-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.paragraph-modal-header h2 {
+  margin-bottom: 0.25rem;
+}
+
+.paragraph-modal-close {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.paragraph-modal-text {
+  margin: 1rem 0;
+  white-space: pre-wrap;
+}
+
+.paragraph-modal-empty,
+.paragraph-field-position {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.paragraph-field-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.paragraph-field-config {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.paragraph-field-config legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.paragraph-field-config label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.paragraph-field-config input:not([type="checkbox"]),
+.paragraph-field-config select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.paragraph-field-config .paragraph-field-required {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.paragraph-radio-options {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.paragraph-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.paragraph-radio-option input {
+  flex: 1;
+  min-width: 0;
+}
+
+.paragraph-modal-error {
+  margin-top: 1rem;
+  color: #b42318;
+}

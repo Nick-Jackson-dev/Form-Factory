@@ -1,0 +1,150 @@
+[
+  {
+    "paragraph": "This is {{a single}} paragrpah.",
+    "title": "Test1",
+    "author": "Nick",
+    "date": "2026-11-17",
+    "tags": [
+      "git",
+      "test"
+    ],
+    "id": "Test1",
+    "isConfigured": true,
+    "inputFields": [
+      {
+        "start": 8,
+        "end": 20,
+        "text": "a single",
+        "question": "how many?",
+        "formData": {
+          "type": "text",
+          "label": "how Many",
+          "required": true
+        }
+      }
+    ]
+  },
+  {
+    "paragraph": "holt shit that car alarm be going {{off}}.\n\nand there are line breaks",
+    "title": "test2",
+    "author": "bob",
+    "date": "2026-11-17",
+    "tags": [
+      "test2"
+    ],
+    "id": "test2",
+    "isConfigured": false
+  },
+  {
+    "paragraph": "this is a test for duplicates",
+    "title": "Test3",
+    "author": "Nick",
+    "date": "",
+    "tags": [],
+    "id": "Test3",
+    "isConfigured": false
+  },
+  {
+    "paragraph": "sdfjskdfhskjdfh sdfh skfj hsdkfh skdhfksdhfk hsdkf hskdf",
+    "title": "test4",
+    "author": "",
+    "date": "",
+    "tags": [],
+    "id": "test4",
+    "isConfigured": false
+  },
+  {
+    "paragraph": "The eLabTracker Rep arrived at the {{lab company}} to perform an audit per {{Audit Standard}}.\n\nThe technical director of {{lab company}}, {{Technical Director}} provided eLab Tracker with the QMS Manual.",
+    "title": "multiple dynamic fields",
+    "author": "",
+    "date": "",
+    "tags": "this, that, the other",
+    "id": "multi",
+    "isConfigured": true,
+    "inputFields": [
+      {
+        "start": 35,
+        "end": 50,
+        "text": "lab company",
+        "question": "lab company",
+        "formData": {
+          "type": "text",
+          "label": "lab company",
+          "required": true
+        }
+      },
+      {
+        "start": 122,
+        "end": 137,
+        "text": "lab company",
+        "question": "lab company",
+        "formData": {
+          "type": "text",
+          "label": "lab company",
+          "required": true
+        }
+      },
+      {
+        "start": 75,
+        "end": 93,
+        "text": "Audit Standard",
+        "question": "Audit Standard",
+        "formData": {
+          "type": "text",
+          "label": "Audit Standard",
+          "required": true
+        }
+      },
+      {
+        "start": 139,
+        "end": 161,
+        "text": "Technical Director",
+        "question": "Technical Director",
+        "formData": {
+          "type": "text",
+          "label": "Technical Director",
+          "required": true
+        }
+      }
+    ]
+  },
+  {
+    "paragraph": "This one paragraph will be of type {{type}}. It will have {{number}} options.",
+    "title": "radio",
+    "author": "",
+    "date": "",
+    "tags": "radio",
+    "id": "radio",
+    "isConfigured": true,
+    "inputFields": [
+      {
+        "start": 35,
+        "end": 43,
+        "text": "type",
+        "question": "type",
+        "formData": {
+          "type": "radio",
+          "label": "type",
+          "required": true,
+          "options": [
+            "radio",
+            "text",
+            "third"
+          ]
+        }
+      },
+      {
+        "start": 58,
+        "end": 68,
+        "text": "number",
+        "question": "number",
+        "formData": {
+          "type": "number",
+          "label": "number",
+          "required": true,
+          "options": []
+        }
+      }
+    ]
+  }
+]
