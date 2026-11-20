@@ -249,17 +249,6 @@ export default function ParagraphConfigurationModal({
                     (end index exclusive)
                   </p>
                   <label>
-                    Question
-                    <input
-                      type="text"
-                      value={field.question}
-                      required
-                      onChange={(event) =>
-                        updateField(index, { question: event.target.value })
-                      }
-                    />
-                  </label>
-                  <label>
                     Form field label
                     <input
                       type="text"
@@ -270,6 +259,18 @@ export default function ParagraphConfigurationModal({
                       }
                     />
                   </label>
+                  <label>
+                    Question
+                    <input
+                      type="text"
+                      value={field.question}
+                      required
+                      onChange={(event) =>
+                        updateField(index, { question: event.target.value })
+                      }
+                    />
+                  </label>
+                  
                   <label>
                     Tooltip
                     <input
