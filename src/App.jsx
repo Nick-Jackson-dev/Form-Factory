@@ -180,7 +180,18 @@ function App() {
 
   return (
     <>
-      <h1>Form Factory</h1>
+      <header id="header">
+        <h1>Form Factory</h1>
+
+        <nav id="navbar" aria-label="Main navigation">
+          <ul className="nav-items">
+            <li className="nav-item"><a href="#step-1">Top</a></li>
+            <li className="nav-item"><a href="#step-2">Paragraphs</a></li>
+            <li className="nav-item"><a href="#step-3">Forms</a></li>
+            <li className="nav-item"><a href="#step-4">Demo</a></li>
+          </ul>
+        </nav>
+      </header>
 
       <section id="step-1">
         <div className="create-a-paragraph">
