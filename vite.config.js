@@ -28,7 +28,6 @@ function isValidDataset(payload) {
     payload.name.trim().length <= 120 &&
     datasetCategories.has(payload.category) &&
     Array.isArray(payload.paragraphs) &&
-    payload.paragraphs.length > 0 &&
     payload.paragraphs.every(
       (paragraph) =>
         paragraph &&
@@ -37,7 +36,6 @@ function isValidDataset(payload) {
         typeof paragraph.title === 'string' &&
         typeof paragraph.paragraph === 'string' &&
         Array.isArray(paragraph.inputFields) &&
-        paragraph.inputFields.length > 0 &&
         typeof paragraph.groupName === 'string',
     )
   )

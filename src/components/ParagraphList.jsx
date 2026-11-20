@@ -7,6 +7,15 @@ export default function ParagraphList({
   onParagraphUpdated,
   onParagraphDeleted,
 }) {
+  const needsReconfiguration = (paragraph) =>
+    Boolean(
+      (paragraph.isConfigured ??
+        (Array.isArray(paragraph.inputFields) &&
+          paragraph.inputFields.length > 0)) &&
+        paragraph.configuredParagraphText &&
+        paragraph.paragraph !== paragraph.configuredParagraphText,
+    );
+
   const tableHeaders = [
     { title: "ID", hide: false },
     { title: "Title", hide: false },
@@ -45,11 +54,13 @@ export default function ParagraphList({
                   : paragraph.tags}
               </td>
               <td>
-                {(paragraph.isConfigured ??
-                  (Array.isArray(paragraph.inputFields) &&
-                    paragraph.inputFields.length > 0))
-                  ? "Configured"
-                  : "Not configured"}
+                {needsReconfiguration(paragraph)
+                  ? "Text edited - reconfiguration needed"
+                  : (paragraph.isConfigured ??
+                        (Array.isArray(paragraph.inputFields) &&
+                          paragraph.inputFields.length > 0))
+                    ? "Configured"
+                    : "Not configured"}
               </td>
               <td>
                 <button

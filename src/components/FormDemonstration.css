@@ -54,6 +54,16 @@
   font-weight: 600;
 }
 
+.demonstration-answer .demonstration-tooltip,
+.demonstration-radio .demonstration-tooltip {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
 .demonstration-answer input,
 .demonstration-answer textarea {
   box-sizing: border-box;

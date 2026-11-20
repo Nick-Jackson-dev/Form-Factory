@@ -82,6 +82,12 @@ function renderAnswerField(paragraph, field, fieldIndex, answers, setAnswers) {
   const label = formData.label || question;
   const required = formData.required ?? true;
   const type = formData.type ?? "text";
+  const tooltip =
+    typeof formData.tooltip === "string"
+      ? formData.tooltip
+      : typeof field.tooltip === "string"
+        ? field.tooltip
+        : "";
   const id = `form-answer-${fieldIndex}`;
   const updateAnswer = (nextValue) =>
     setAnswers((current) => ({ ...current, [answerKey]: nextValue }));
@@ -94,6 +100,9 @@ function renderAnswerField(paragraph, field, fieldIndex, answers, setAnswers) {
       <fieldset className="demonstration-radio" key={answerKey}>
         <legend>{question}</legend>
         <p>{label}</p>
+        {tooltip.trim() && (
+          <p className="demonstration-tooltip">{tooltip.trim()}</p>
+        )}
         {options.length === 0 ? (
           <p role="alert">This radio question has no configured options.</p>
         ) : (
@@ -117,8 +126,11 @@ function renderAnswerField(paragraph, field, fieldIndex, answers, setAnswers) {
 
   return (
     <div className="demonstration-answer" key={answerKey}>
-      <p>{question}</p>
-      <label htmlFor={id}>{label}</label>
+      {/* <p>{question}</p> */}
+      <label htmlFor={id}>{question}</label>
+      {tooltip.trim() && (
+        <p className="demonstration-tooltip">{tooltip.trim()}</p>
+      )}
       {type === "textarea" ? (
         <textarea
           id={id}
@@ -241,9 +253,9 @@ export default function FormDemonstration({ dataset }) {
               .map((group) =>
                 group.paragraphs
                   .map((paragraph) => paragraph.generatedText)
-                  .join(" "),
+                  .join("\n"),
               )
-              .join("\n")}
+              .join("\n\n")}
           </p>
         </section>
       )}

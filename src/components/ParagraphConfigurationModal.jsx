@@ -4,8 +4,7 @@ import "./ParagraphConfigurationModal.css";
 const PLACEHOLDER_PATTERN = /\{\{([\s\S]*?)\}\}/g;
 const FIELD_TYPES = ["text", "number", "date", "textarea", "radio"];
 
-function getParagraphFields(paragraph) {
-  const existingFields = paragraph.inputFields ?? [];
+function getParagraphFields(paragraph, existingFields = paragraph.inputFields ?? []) {
   const groupedFields = new Map();
   let match;
 
@@ -13,9 +12,11 @@ function getParagraphFields(paragraph) {
     const start = match.index;
     const end = PLACEHOLDER_PATTERN.lastIndex;
     const text = match[1];
-    const existingField = existingFields.find(
-      (field) => field.start === start && field.end === end,
-    );
+    const existingField =
+      existingFields.find(
+        (field) => field.start === start && field.end === end,
+      ) ??
+      existingFields.find((field) => field.text === text);
     const defaultQuestion =
       text.trim() || `Question ${groupedFields.size + 1}`;
     let field = groupedFields.get(text);
@@ -32,6 +33,7 @@ function getParagraphFields(paragraph) {
         formData: {
           type,
           label: formData.label ?? defaultQuestion,
+          tooltip: formData.tooltip ?? existingField?.tooltip ?? "",
           required: formData.required ?? true,
           options:
             type === "radio" && options.length === 0
@@ -54,9 +56,13 @@ export default function ParagraphConfigurationModal({
   onClose,
   onSave,
 }) {
+  const [paragraphText, setParagraphText] = useState(paragraph.paragraph);
   const [fields, setFields] = useState(() => getParagraphFields(paragraph));
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  const configuredText = paragraph.configuredParagraphText ?? paragraph.paragraph;
+  const textNeedsReconfiguration =
+    paragraphText !== configuredText;
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -121,6 +127,27 @@ export default function ParagraphConfigurationModal({
     });
   };
 
+  const handleParagraphTextChange = (event) => {
+    const nextText = event.target.value;
+    const existingFields = fields.flatMap((field) =>
+      field.occurrences.map(({ start, end }) => ({
+        start,
+        end,
+        text: field.text,
+        question: field.question,
+        formData: field.formData,
+      })),
+    );
+
+    setParagraphText(nextText);
+    setFields(
+      getParagraphFields(
+        { ...paragraph, paragraph: nextText },
+        existingFields,
+      ),
+    );
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
@@ -136,7 +163,13 @@ export default function ParagraphConfigurationModal({
           formData: field.formData,
         })),
       );
-      await onSave({ ...paragraph, isConfigured: true, inputFields });
+      await onSave({
+        ...paragraph,
+        paragraph: paragraphText,
+        configuredParagraphText: paragraphText,
+        isConfigured: true,
+        inputFields,
+      });
     } catch (saveError) {
       setError(
         saveError instanceof Error
@@ -179,7 +212,20 @@ export default function ParagraphConfigurationModal({
           </button>
         </header>
 
-        <p className="paragraph-modal-text">{paragraph.paragraph}</p>
+        <label className="paragraph-text-editor">
+          Paragraph text
+          <textarea
+            value={paragraphText}
+            required
+            onChange={handleParagraphTextChange}
+          />
+        </label>
+        {textNeedsReconfiguration && (
+          <p className="paragraph-text-status" role="status">
+            Paragraph text has been edited. Save configuration to reconfigure
+            this paragraph.
+          </p>
+        )}
 
         <form onSubmit={handleSubmit}>
           {fields.length === 0 ? (
@@ -221,6 +267,17 @@ export default function ParagraphConfigurationModal({
                       required
                       onChange={(event) =>
                         updateFormData(index, { label: event.target.value })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Tooltip
+                    <input
+                      type="text"
+                      value={field.formData.tooltip}
+                      placeholder="Optional help text"
+                      onChange={(event) =>
+                        updateFormData(index, { tooltip: event.target.value })
                       }
                     />
                   </label>

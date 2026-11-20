@@ -1,121 +1,274 @@
 [
   {
-    "paragraph": "holt shit that car alarm be going {{off}}.\n\nand there are line breaks",
-    "title": "test2",
-    "author": "bob",
-    "date": "2026-11-17",
-    "tags": [
-      "test2"
-    ],
-    "id": "test2",
-    "isConfigured": false
-  },
-  {
-    "paragraph": "this is a test for duplicates",
-    "title": "Test3",
-    "author": "Nick",
-    "date": "",
-    "tags": [],
-    "id": "Test3",
-    "isConfigured": false
-  },
-  {
-    "paragraph": "sdfjskdfhskjdfh sdfh skfj hsdkfh skdhfksdhfk hsdkf hskdf",
-    "title": "test4",
+    "paragraph": "The grout pour height planned for today is {{grout lift height in feet}}ft. The grout lifts are planned to be {{grout lift height in feet}}ft, this {{is/is not}} in conformance with Table 7 of the TMS 602. The cells to be grouted {{fins were/were not}} visually observed to have mortar fins of less than 1/2 inch. Obstructions and/or unsuitable materials {{unsuitable materials were/were not}} found. Prior to the placement of grout, vertical and horizontal reinforcing steel, bar spacers, and joint reinforcing were observed and appeared {{reinforcing to be/ to not be}} installed in conformance with the project drawings/shop drawings. {{elaborate on details}}. The cells to be grouted were checked for cleanliness and to confirm that mortar fins larger than 0.5 inches were not present. Clean-outs {{cleanouts were/were not}} provided at each reinforced cell for grout heights in excess of 5' 4\". The cells observed {{cells ready appeared/did not appear}} to be ready for grout placement.",
+    "title": "Masonry Grout Placement Observation",
     "author": "",
     "date": "",
-    "tags": [],
-    "id": "test4",
-    "isConfigured": false
-  },
-  {
-    "paragraph": "The eLabTracker Rep arrived at the {{lab company}} to perform an audit per {{Audit Standard}}.\n\nThe technical director of {{lab company}}, {{Technical Director}} provided eLab Tracker with the QMS Manual.",
-    "title": "multiple dynamic fields",
-    "author": "",
-    "date": "",
-    "tags": "this, that, the other",
-    "id": "multi",
+    "tags": "Masonry, Grout, Observation",
+    "id": "TSM GO1",
     "isConfigured": true,
+    "configuredParagraphText": "The grout pour height planned for today is {{grout lift height in feet}}ft. The grout lifts are planned to be {{grout lift height in feet}}ft, this {{is/is not}} in conformance with Table 7 of the TMS 602. The cells to be grouted {{fins were/were not}} visually observed to have mortar fins of less than 1/2 inch. Obstructions and/or unsuitable materials {{unsuitable materials were/were not}} found. Prior to the placement of grout, vertical and horizontal reinforcing steel, bar spacers, and joint reinforcing were observed and appeared {{reinforcing to be/ to not be}} installed in conformance with the project drawings/shop drawings. {{elaborate on details}}. The cells to be grouted were checked for cleanliness and to confirm that mortar fins larger than 0.5 inches were not present. Clean-outs {{cleanouts were/were not}} provided at each reinforced cell for grout heights in excess of 5' 4\". The cells observed {{cells ready appeared/did not appear}} to be ready for grout placement.",
     "inputFields": [
       {
-        "start": 35,
-        "end": 50,
-        "text": "lab company",
-        "question": "lab company",
+        "start": 43,
+        "end": 72,
+        "text": "grout lift height in feet",
+        "question": "What is the planned grout lift height (in feet)?",
         "formData": {
           "type": "text",
-          "label": "lab company",
-          "required": true
+          "label": "grout lift height in feet",
+          "tooltip": "",
+          "required": true,
+          "options": []
         }
       },
       {
-        "start": 122,
-        "end": 137,
-        "text": "lab company",
-        "question": "lab company",
+        "start": 110,
+        "end": 139,
+        "text": "grout lift height in feet",
+        "question": "What is the planned grout lift height (in feet)?",
         "formData": {
           "type": "text",
-          "label": "lab company",
-          "required": true
+          "label": "grout lift height in feet",
+          "tooltip": "",
+          "required": true,
+          "options": []
         }
       },
       {
-        "start": 75,
-        "end": 93,
-        "text": "Audit Standard",
-        "question": "Audit Standard",
-        "formData": {
-          "type": "text",
-          "label": "Audit Standard",
-          "required": true
-        }
-      },
-      {
-        "start": 139,
+        "start": 148,
         "end": 161,
-        "text": "Technical Director",
-        "question": "Technical Director",
+        "text": "is/is not",
+        "question": "Is the planned grout lift height in conformance with Table 7 of the TMS 602?",
+        "formData": {
+          "type": "radio",
+          "label": "lift height in conformance",
+          "tooltip": "Must look for the requirements of this table. If grout pour is in excess of 5'4\", mason must provide clean-out at the bottom of each reinforced cell grout placement",
+          "required": true,
+          "options": [
+            "is",
+            "is not"
+          ]
+        }
+      },
+      {
+        "start": 230,
+        "end": 252,
+        "text": "fins were/were not",
+        "question": "Mortar Fins were or were not less than 1/2-inch where observed?",
+        "formData": {
+          "type": "radio",
+          "label": "Mortar Fins Acceptable",
+          "tooltip": "",
+          "required": true,
+          "options": [
+            "were",
+            "were not"
+          ]
+        }
+      },
+      {
+        "start": 355,
+        "end": 393,
+        "text": "unsuitable materials were/were not",
+        "question": "Were unsuitable materials or obserctions observed in cells?",
+        "formData": {
+          "type": "radio",
+          "label": "unsuitable materials present",
+          "tooltip": "",
+          "required": true,
+          "options": [
+            "were",
+            "were not"
+          ]
+        }
+      },
+      {
+        "start": 539,
+        "end": 571,
+        "text": "reinforcing to be/ to not be",
+        "question": "Reinforcing Steel observed to be or not to be in conformance with the project drawings/shop drawings?",
+        "formData": {
+          "type": "radio",
+          "label": "Reinforcing appeared to be in compliance",
+          "tooltip": "Horizontal, bar spacers, and joint reinforcing - Take note of lap splices, bar position if double reinforcement, tolerances, spacing",
+          "required": true,
+          "options": [
+            "to be",
+            "to not be"
+          ]
+        }
+      },
+      {
+        "start": 638,
+        "end": 662,
+        "text": "elaborate on details",
+        "question": "Elaborate on details used for inspection",
+        "formData": {
+          "type": "textarea",
+          "label": "Detail description",
+          "tooltip": "",
+          "required": false,
+          "options": []
+        }
+      },
+      {
+        "start": 801,
+        "end": 828,
+        "text": "cleanouts were/were not",
+        "question": "Were cleanouts present and observed?",
         "formData": {
           "type": "text",
-          "label": "Technical Director",
-          "required": true
+          "label": "Cleanouts present",
+          "tooltip": "Only applicable for lifts over 5'4\"; if lift less than 5'4\", must put \"N/A\"",
+          "required": true,
+          "options": []
+        }
+      },
+      {
+        "start": 919,
+        "end": 958,
+        "text": "cells ready appeared/did not appear",
+        "question": "Did the cells to be placed appear to be ready?",
+        "formData": {
+          "type": "radio",
+          "label": "Cells Ready for Placement",
+          "tooltip": "",
+          "required": true,
+          "options": [
+            "appeared",
+            "did not appear"
+          ]
         }
       }
     ]
   },
   {
-    "paragraph": "This one paragraph will be of type {{type}}. It will have {{number}} options.",
-    "title": "radio",
+    "paragraph": "A grout composite sample was obtained from the {{mixer/point of placement/truck chute}}. {{describe if a sample was not allowed}}. The temperature measured {{temp was/was not}} in compliance with contract/project documents. The slump was tested in compliance with ASTM C143/C143M and {{slump was/was not}} found to be in conformance with the specification of 8-11 inches.",
+    "title": "Masonry Grout Discharge",
     "author": "",
     "date": "",
-    "tags": "radio",
-    "id": "radio",
+    "tags": "Masonry, Grout, Observation",
+    "id": "TSM - GD1",
     "isConfigured": true,
+    "configuredParagraphText": "A grout composite sample was obtained from the {{mixer/point of placement/truck chute}}. {{describe if a sample was not allowed}}. The temperature measured {{temp was/was not}} in compliance with contract/project documents. The slump was tested in compliance with ASTM C143/C143M and {{slump was/was not}} found to be in conformance with the specification of 8-11 inches.",
     "inputFields": [
       {
-        "start": 35,
-        "end": 43,
-        "text": "type",
-        "question": "type",
+        "start": 47,
+        "end": 87,
+        "text": "mixer/point of placement/truck chute",
+        "question": "Where was sample obtained?",
         "formData": {
           "type": "radio",
-          "label": "type",
+          "label": "Sample obtained?",
+          "tooltip": "",
           "required": true,
           "options": [
-            "radio",
-            "text",
-            "third"
+            "mixer",
+            "end of pump",
+            "truck chute"
           ]
         }
       },
       {
-        "start": 58,
-        "end": 68,
-        "text": "number",
-        "question": "number",
+        "start": 89,
+        "end": 129,
+        "text": "describe if a sample was not allowed",
+        "question": "describe if a sample was not allowed",
         "formData": {
-          "type": "number",
-          "label": "number",
+          "type": "text",
+          "label": "describe if a sample was not allowed",
+          "tooltip": "not required if sample was allowed",
+          "required": false,
+          "options": []
+        }
+      },
+      {
+        "start": 156,
+        "end": 176,
+        "text": "temp was/was not",
+        "question": "Was the temperature within specified limits?",
+        "formData": {
+          "type": "radio",
+          "label": "Acceptable Temperature",
+          "tooltip": "",
+          "required": true,
+          "options": [
+            "was",
+            "was not"
+          ]
+        }
+      },
+      {
+        "start": 284,
+        "end": 305,
+        "text": "slump was/was not",
+        "question": "Was the slump within specified limit",
+        "formData": {
+          "type": "radio",
+          "label": "Slump Acceptable",
+          "tooltip": "Masonry grout specified to be between 8 and 11 inches",
+          "required": true,
+          "options": [
+            "was",
+            "was not"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "paragraph": "As requested, the undersigned arrived on site to perform the quality assurance inspections of structural steel components and connections in accordance with AISC 360 Chapter N and applicable project documents.",
+    "title": "Steel - Arrival",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel",
+    "id": "SSG-01",
+    "isConfigured": true,
+    "configuredParagraphText": "As requested, the undersigned arrived on site to perform the quality assurance inspections of structural steel components and connections in accordance with AISC 360 Chapter N and applicable project documents.",
+    "inputFields": []
+  },
+  {
+    "paragraph": "The available material test reports and certifications per AISC 360 N3.2 and project documents, as applicable, were reviewed to determine requirements. The site superintendent was notified of the areas and items to be inspected during the visit.",
+    "title": "Structural Steel Weld Document Review",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel, Document, Weld",
+    "id": "SSW-01",
+    "isConfigured": true,
+    "configuredParagraphText": "The available material test reports and certifications per AISC 360 N3.2 and project documents, as applicable, were reviewed to determine requirements. The site superintendent was notified of the areas and items to be inspected during the visit.",
+    "inputFields": []
+  },
+  {
+    "paragraph": "Structural members were checked for type, grade, and nominal dimensions in accordance with the approved project documents.",
+    "title": "Structural Steel - weld before - material ID",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel, Weld, Before-Weld",
+    "id": "SSW-B-01",
+    "isConfigured": true,
+    "configuredParagraphText": "Structural members were checked for type, grade, and nominal dimensions in accordance with the approved project documents.",
+    "inputFields": []
+  },
+  {
+    "paragraph": "Prior to welding, fit-up of welded joints was inspected as applicable for appropriate geometry, dimensions, cleanliness, tack weld quality, and backing in accordance with AISC 360 requirements. Welded joint observed were located at: {{before - list of joint locations observed}}",
+    "title": "Structural Steel - before weld - field conditions",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel, Weld, Weld-Before",
+    "id": "SSW-B-02",
+    "isConfigured": true,
+    "configuredParagraphText": "Prior to welding, fit-up of welded joints was inspected as applicable for appropriate geometry, dimensions, cleanliness, tack weld quality, and backing in accordance with AISC 360 requirements. Welded joint observed were located at: {{before - list of joint locations observed}}",
+    "inputFields": [
+      {
+        "start": 233,
+        "end": 278,
+        "text": "before - list of joint locations observed",
+        "question": "Locaitons",
+        "formData": {
+          "type": "textarea",
+          "label": "List locations where pre-weld / fit-up inspection  was performed",
+          "tooltip": "geometry, dimensions, cleanliness, tack weld quality, and backing",
           "required": true,
           "options": []
         }

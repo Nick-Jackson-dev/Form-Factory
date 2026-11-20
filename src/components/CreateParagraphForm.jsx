@@ -26,6 +26,7 @@ const CreateParagraphForm = ({
       tags,
       id,
       isConfigured: false,
+      configuredParagraphText: null,
     };
 
     try {
