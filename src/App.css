@@ -256,3 +256,8 @@
     border-right-color: var(--border);
   }
 }
+
+.action-button {
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+}

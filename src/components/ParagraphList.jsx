@@ -43,6 +43,10 @@ export default function ParagraphList({
             <tr
               key={paragraph.id}
               onClick={() => setSelectedParagraphId(paragraph.id)}
+              onDoubleClick={() => {
+                setSelectedParagraphId(paragraph.id)
+                setShowConfigurationModal(true)}
+              }
               className={selectedParagraphId === paragraph.id ? "active" : ""}
             >
               <td>{paragraph.id}</td>

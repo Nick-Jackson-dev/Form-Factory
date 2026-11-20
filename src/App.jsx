@@ -278,6 +278,7 @@ function App() {
                   ))}
                 </ol>
                 <button
+                  className="action-button"
                   type="button"
                   onClick={() => {
                     setEditingDataset(dataset);
@@ -287,6 +288,7 @@ function App() {
                   Edit / overwrite
                 </button>
                 <button
+                className="action-button"
                   type="button"
                   onClick={() => deleteDataset(dataset)}
                   disabled={deletingDatasetId === dataset.id}
@@ -296,6 +298,7 @@ function App() {
                     : "Delete dataset"}
                 </button>
                 <button
+                className="action-button"
                   type="button"
                   onClick={() =>
                     setDemonstration((current) => ({
