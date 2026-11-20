@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./FormDemonstration.css";
 
 function getOrderedParagraphs(dataset) {
+  // Sorts copied paragraph entries by their saved order, with original position as fallback.
   return (dataset?.paragraphs ?? [])
     .map((paragraph, originalIndex) => ({ paragraph, originalIndex }))
     .sort(
@@ -13,6 +14,7 @@ function getOrderedParagraphs(dataset) {
 }
 
 function getQuestionFields(paragraph) {
+  // Deduplicates question fields by text or placeholder coordinates.
   const fields = new Map();
   for (const field of paragraph.inputFields ?? []) {
     const key =
@@ -27,6 +29,7 @@ function getQuestionFields(paragraph) {
 }
 
 function getAnswerKey(paragraph, field) {
+  // Builds a unique answer key from the paragraph and field identity.
   const fieldKey =
     typeof field.text === "string"
       ? field.text
@@ -35,6 +38,7 @@ function getAnswerKey(paragraph, field) {
 }
 
 function getParagraphGroups(paragraphs) {
+  // Groups adjacent paragraphs by normalized group name.
   return paragraphs.reduce((groups, paragraph) => {
     const name = paragraph.groupName?.trim() || "Ungrouped";
     const lastGroup = groups[groups.length - 1];
@@ -48,6 +52,7 @@ function getParagraphGroups(paragraphs) {
 }
 
 function generateParagraph(paragraph, answers) {
+  // Validates placeholders, then replaces them from right to left with submitted answers.
   const source = paragraph.paragraph;
   const fields = [...(paragraph.inputFields ?? [])].sort(
     (left, right) => right.start - left.start,
@@ -75,6 +80,7 @@ function generateParagraph(paragraph, answers) {
 }
 
 function renderAnswerField(paragraph, field, fieldIndex, answers, setAnswers) {
+  // Renders the appropriate controlled input and updates the answer by its unique key.
   const answerKey = getAnswerKey(paragraph, field);
   const value = answers[answerKey] ?? "";
   const formData = field.formData ?? {};
@@ -152,6 +158,7 @@ function renderAnswerField(paragraph, field, fieldIndex, answers, setAnswers) {
 }
 
 export default function FormDemonstration({ dataset }) {
+  // Stores answers, generated text, and generation errors for the selected dataset.
   const sectionRef = useRef(null);
   const [answers, setAnswers] = useState({});
   const [generatedParagraphs, setGeneratedParagraphs] = useState(null);
@@ -163,12 +170,14 @@ export default function FormDemonstration({ dataset }) {
   );
 
   useEffect(() => {
+    // Scrolls to the demonstration when a dataset is selected.
     if (dataset) {
       sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [dataset]);
 
   const handleSubmit = (event) => {
+    // Generates output only when every placeholder can be validated and replaced.
     event.preventDefault();
     setError("");
 
@@ -189,6 +198,7 @@ export default function FormDemonstration({ dataset }) {
   };
 
   const resetDemonstration = () => {
+    // Clears answers, output, and errors to restart the current form.
     setAnswers({});
     setGeneratedParagraphs(null);
     setError("");

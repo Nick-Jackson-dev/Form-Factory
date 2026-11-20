@@ -4,6 +4,7 @@ import "./ParagraphConfigurationModal.css";
 const CATEGORIES = ["Corporate", "Subsidiary", "Regional", "Local Office"];
 
 function isConfigured(paragraph) {
+  // Treats explicit configuration or non-empty input fields as configured.
   return (
     paragraph.isConfigured ??
     (Array.isArray(paragraph.inputFields) && paragraph.inputFields.length > 0)
@@ -16,6 +17,7 @@ export default function FormDatasetModal({
   onClose,
   onSaved,
 }) {
+  // Initializes editing state from a dataset and tracks save status.
   const [name, setName] = useState(() => dataset?.name ?? "");
   const [category, setCategory] = useState(
     () =>
@@ -48,6 +50,7 @@ export default function FormDatasetModal({
   ];
 
   useEffect(() => {
+    // Closes the modal with Escape; saving must finish before closing is allowed.
     const handleKeyDown = (event) => {
       if (event.key === "Escape" && !isSaving) {
         onClose();
@@ -59,6 +62,7 @@ export default function FormDatasetModal({
   }, [isSaving, onClose]);
 
   const toggleParagraph = (paragraph, isSelected) => {
+    // Adds or removes a paragraph while defaulting new entries to the General group.
     setSelectedParagraphs((current) =>
       isSelected
         ? [...current, { paragraph, groupName: "General" }]
@@ -67,6 +71,7 @@ export default function FormDatasetModal({
   };
 
   const updateGroupName = (paragraphId, groupName) => {
+    // Updates only the matching selected paragraph's group name.
     setSelectedParagraphs((current) =>
       current.map((entry) =>
         entry.paragraph.id === paragraphId ? { ...entry, groupName } : entry,
@@ -75,6 +80,7 @@ export default function FormDatasetModal({
   };
 
   const moveParagraph = (index, direction) => {
+    // Reorders a selected paragraph, bounded by the start and end of the list.
     setSelectedParagraphs((current) => {
       const targetIndex = index + direction;
       if (targetIndex < 0 || targetIndex >= current.length) {
@@ -91,6 +97,7 @@ export default function FormDatasetModal({
   };
 
   const handleSubmit = async (event) => {
+    // Creates or overwrites a dataset after trimming names and assigning paragraph order.
     event.preventDefault();
     setError("");
     setIsSaving(true);

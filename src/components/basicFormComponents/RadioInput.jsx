@@ -11,6 +11,7 @@ export default function RadioInput({
   style,
   attributeOptions,
 }) {
+  // Combines caller styles with horizontal layout settings.
   let appliedStyle = {}
   if (typeof style !== "undefined") appliedStyle = { ...appliedStyle, ...style }
   if (horizontal)
@@ -24,6 +25,7 @@ export default function RadioInput({
     }
 
   const renderOption = (option) => {
+    // Renders one radio option and keeps it selected from the shared value.
     return (
       <label
         key={option.value}

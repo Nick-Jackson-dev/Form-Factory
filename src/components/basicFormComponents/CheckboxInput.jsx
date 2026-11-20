@@ -8,6 +8,7 @@ export default function CheckboxInput({
   horizontal = false,
   options = {},
 }) {
+  // Maintains checkbox state and forwards native change events to the caller.
   const [checked, setChecked] = useState(defaultChecked)
   return (
     <label

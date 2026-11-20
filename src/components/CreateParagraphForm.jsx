@@ -6,6 +6,7 @@ const CreateParagraphForm = ({
   setCreateParagraph,
   onParagraphCreated,
 }) => {
+  // Stores the draft paragraph fields and submit status; tags should be text while editing.
   const [paragraph, setParagraph] = useState("");
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
@@ -15,6 +16,7 @@ const CreateParagraphForm = ({
   const [submitError, setSubmitError] = useState("");
 
   const handleSubmit = async (e) => {
+    // Validates and submits the form, then clears it after a successful API response.
     e.preventDefault();
     setSubmitError("");
 
@@ -57,11 +59,13 @@ const CreateParagraphForm = ({
   };
 
   const handleTagsChange = (e) => {
+    // Converts comma-separated tag text into trimmed array values.
     const tagsArray = e.target.value.split(",").map((tag) => tag.trim());
     setTags(tagsArray);
   };
 
   const onCancel = () => {
+    // Resets all draft values and closes the create form.
     // Clear the form fields
     setParagraph("");
     setTitle("");

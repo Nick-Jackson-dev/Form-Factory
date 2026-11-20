@@ -7,6 +7,7 @@ export default function ParagraphList({
   onParagraphUpdated,
   onParagraphDeleted,
 }) {
+  // Determines whether source text changed after the paragraph was configured.
   const needsReconfiguration = (paragraph) =>
     Boolean(
       (paragraph.isConfigured ??
@@ -32,6 +33,7 @@ export default function ParagraphList({
     (paragraph) => paragraph.id === selectedParagraphId,
   );
 
+  // Resolves the selected row before rendering actions or the configuration modal.
   const closeConfigurationModal = () => setShowConfigurationModal(false);
 
   return (
@@ -58,6 +60,7 @@ export default function ParagraphList({
                   : paragraph.tags}
               </td>
               <td>
+                {/* Shows the current configuration state, including pending reconfiguration. */}
                 {needsReconfiguration(paragraph)
                   ? "Text edited - reconfiguration needed"
                   : (paragraph.isConfigured ??

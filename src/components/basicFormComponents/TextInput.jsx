@@ -9,6 +9,7 @@ export default function TextInput({
   className,
   options,
 }) {
+  // Renders a controlled text-compatible input with caller-provided validation options.
   return (
     <label
       style={

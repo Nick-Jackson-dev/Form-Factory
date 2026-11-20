@@ -7,6 +7,7 @@ import "./App.css";
 import ParagraphList from "./components/ParagraphList";
 
 function App() {
+  // Tracks the page data and modal state; loaders require successful API responses.
   const [createParagraph, setCreateParagraph] = useState(false);
   const [paragraphs, setParagraphs] = useState([]);
   const [paragraphsLoading, setParagraphsLoading] = useState(true);
@@ -22,9 +23,11 @@ function App() {
   const [demonstration, setDemonstration] = useState(null);
 
   useEffect(() => {
+    // Loads paragraphs once and aborts the request if the component unmounts.
     const controller = new AbortController();
 
     const loadParagraphs = async () => {
+      // Fetches paragraph data and reports API or response-format failures.
       try {
         const response = await fetch("/api/paragraphs", {
           signal: controller.signal,
@@ -56,9 +59,11 @@ function App() {
   }, []);
 
   useEffect(() => {
+    // Loads form datasets once and aborts the request if the component unmounts.
     const controller = new AbortController();
 
     const loadDatasets = async () => {
+      // Fetches dataset data and reports API or response-format failures.
       try {
         const response = await fetch("/api/datasets", {
           signal: controller.signal,
@@ -90,6 +95,7 @@ function App() {
   }, []);
 
   const saveParagraphConfiguration = async (updatedParagraph) => {
+    // Persists a configured paragraph and replaces the matching in-memory entry.
     const response = await fetch("/api/paragraphs", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -109,6 +115,7 @@ function App() {
   };
 
   const deleteParagraph = async (paragraph) => {
+    // Confirms deletion, then removes the paragraph through the API.
     if (
       !window.confirm(
         `Delete the paragraph "${paragraph.title}"? Form datasets using it will be marked out of date.`,
@@ -141,6 +148,7 @@ function App() {
   };
 
   const deleteDataset = async (dataset) => {
+    // Confirms deletion and removes the matching dataset and demonstration.
     if (!window.confirm(`Delete the form dataset "${dataset.name}"?`)) {
       return;
     }
@@ -177,6 +185,7 @@ function App() {
   };
 
   const paragraphIds = new Set(paragraphs.map((paragraph) => paragraph.id));
+  // Creates a quick lookup for detecting datasets that reference deleted paragraphs.
 
   return (
     <>

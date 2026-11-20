@@ -11,6 +11,7 @@ export default function DateInput({
   horizontal,
   options,
 }) {
+  // Normalizes optional date constraints and required state to safe defaults.
   min = min ? min : null
   max = max ? max : null
   required = required ? required : false

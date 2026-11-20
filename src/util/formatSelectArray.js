@@ -4,6 +4,7 @@
 //takes the name(s) of properties to have as a value (this should be an object)
 //if the array is of just strings no need to pass the labelProp or valueProp
 export default function formatSelectArray(arrayToFormat, labelProp, valueProp) {
+    // Converts strings or objects into react-select option objects.
     let optionsArray = arrayToFormat.map((option) => {
         //if option is a string, then label and value will both just be the string
         if(typeof option == 'string') return {label: option, value: option}

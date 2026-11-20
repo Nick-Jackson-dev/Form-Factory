@@ -5,6 +5,7 @@ const PLACEHOLDER_PATTERN = /\{\{([\s\S]*?)\}\}/g;
 const FIELD_TYPES = ["text", "number", "date", "textarea", "radio"];
 
 function getParagraphFields(paragraph, existingFields = paragraph.inputFields ?? []) {
+  // Finds placeholders and merges existing field settings by position or text.
   const groupedFields = new Map();
   let match;
 
@@ -56,6 +57,7 @@ export default function ParagraphConfigurationModal({
   onClose,
   onSave,
 }) {
+  // Initializes editable text and field settings, and tracks save status.
   const [paragraphText, setParagraphText] = useState(paragraph.paragraph);
   const [fields, setFields] = useState(() => getParagraphFields(paragraph));
   const [isSaving, setIsSaving] = useState(false);
@@ -65,6 +67,7 @@ export default function ParagraphConfigurationModal({
     paragraphText !== configuredText;
 
   useEffect(() => {
+    // Handles Escape while a save is not active and removes the listener on cleanup.
     const handleKeyDown = (event) => {
       if (event.key === "Escape" && !isSaving) {
         onClose();
@@ -76,6 +79,7 @@ export default function ParagraphConfigurationModal({
   }, [isSaving, onClose]);
 
   const updateField = (fieldIndex, update) => {
+    // Updates a top-level field setting at the selected index.
     setFields((currentFields) =>
       currentFields.map((field, index) =>
         index === fieldIndex ? { ...field, ...update } : field,
@@ -84,6 +88,7 @@ export default function ParagraphConfigurationModal({
   };
 
   const updateFormData = (fieldIndex, update) => {
+    // Updates form metadata for one placeholder field.
     setFields((currentFields) =>
       currentFields.map((field, index) =>
         index === fieldIndex
@@ -94,6 +99,7 @@ export default function ParagraphConfigurationModal({
   };
 
   const updateFieldType = (fieldIndex, type) => {
+    // Changes field type and initializes radio options when needed.
     setFields((currentFields) =>
       currentFields.map((field, index) => {
         if (index !== fieldIndex) {
@@ -116,6 +122,7 @@ export default function ParagraphConfigurationModal({
   };
 
   const addRadioOption = (fieldIndex) => {
+    // Appends the next available numbered option to a radio field.
     const field = fields[fieldIndex];
     let optionNumber = 1;
     while (field.formData.options.includes(`Option ${optionNumber}`)) {
@@ -128,6 +135,7 @@ export default function ParagraphConfigurationModal({
   };
 
   const handleParagraphTextChange = (event) => {
+    // Rebuilds placeholder fields while preserving settings from matching occurrences.
     const nextText = event.target.value;
     const existingFields = fields.flatMap((field) =>
       field.occurrences.map(({ start, end }) => ({
@@ -149,6 +157,7 @@ export default function ParagraphConfigurationModal({
   };
 
   const handleSubmit = async (event) => {
+    // Flattens grouped placeholders into saved input fields and waits for the parent save.
     event.preventDefault();
     setError("");
     setIsSaving(true);
