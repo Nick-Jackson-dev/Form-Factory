@@ -274,5 +274,108 @@
         }
       }
     ]
+  },
+  {
+    "paragraph": "During welding operations observed on this date, inspections per AISC 360 were performed as applicable for control and handling of welding consumables, environmental conditions, welder’s adherence to an approved WPS, and welding techniques.",
+    "title": "Structural Steel - During - Welding",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel, Weld, Weld-During",
+    "id": "SSW-D-01",
+    "isConfigured": true,
+    "configuredParagraphText": "During welding operations observed on this date, inspections per AISC 360 were performed as applicable for control and handling of welding consumables, environmental conditions, welder’s adherence to an approved WPS, and welding techniques.",
+    "inputFields": []
+  },
+  {
+    "paragraph": "Visual observation of bolted connections was performed in accordance with written procedure ECS NDE VT-001 and RCSC Specification - Section 9. Fastener assemblies checked {{fasteners were/were not}} installed in accordance with AISC 360 requirements in the following locations: {{fasteners - list of locations}}",
+    "title": "Structural Steel - After - Welding",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel, Welding, Welding-After",
+    "id": "SSW-A-01",
+    "isConfigured": true,
+    "configuredParagraphText": "Visual observation of bolted connections was performed in accordance with written procedure ECS NDE VT-001 and RCSC Specification - Section 9. Fastener assemblies checked {{fasteners were/were not}} installed in accordance with AISC 360 requirements in the following locations: {{fasteners - list of locations}}",
+    "inputFields": [
+      {
+        "start": 171,
+        "end": 198,
+        "text": "fasteners were/were not",
+        "question": "Were fasteners installed per AISC 360?",
+        "formData": {
+          "type": "radio",
+          "label": "Fasteners acceptable",
+          "tooltip": "",
+          "required": true,
+          "options": [
+            "were",
+            "were not"
+          ]
+        }
+      },
+      {
+        "start": 278,
+        "end": 311,
+        "text": "fasteners - list of locations",
+        "question": "List locations where fasteners were observed",
+        "formData": {
+          "type": "textarea",
+          "label": "Location List",
+          "tooltip": "",
+          "required": true,
+          "options": []
+        }
+      }
+    ]
+  },
+  {
+    "paragraph": "Structural steel inspection per AISC 360 Sections N5.4 and N5.6 could not be performed due to the contractor's failure to schedule the inspector in a timely manner. Only completed work was available for observation, preventing the required inspections detailed in Tables N5.4-1, N5.4-2, N5.6-1, and N5.6-2 from being conducted at the appropriate stages of construction.",
+    "title": "Structural Steel - Weld - NC",
+    "author": "",
+    "date": "",
+    "tags": "Structural Steel, Welding, Noncompliance, NC",
+    "id": "SSW-NC",
+    "isConfigured": true,
+    "configuredParagraphText": "Structural steel inspection per AISC 360 Sections N5.4 and N5.6 could not be performed due to the contractor's failure to schedule the inspector in a timely manner. Only completed work was available for observation, preventing the required inspections detailed in Tables N5.4-1, N5.4-2, N5.6-1, and N5.6-2 from being conducted at the appropriate stages of construction.",
+    "inputFields": []
+  },
+  {
+    "paragraph": "Formwork for the {{structural elements}} was removed approximately {{hours after placement}} hours after completion of concrete placement. Elapsed time {{time was/was not}} in accordance with the minimum standards established by ACI 347R.",
+    "title": "Formwork - Removal - Intro",
+    "author": "",
+    "date": "",
+    "tags": "Formwork, Formwork Removal",
+    "id": "FW-R-01",
+    "isConfigured": false,
+    "configuredParagraphText": null
+  },
+  {
+    "paragraph": "Protective measures {{moisture protection measures were/were not}} observed to mitigate loss of moisture.",
+    "title": "Formwork - Removal - Protection",
+    "author": "",
+    "date": "",
+    "tags": "Formwork, Formwork Removal",
+    "id": "FM-R-02",
+    "isConfigured": false,
+    "configuredParagraphText": null
+  },
+  {
+    "paragraph": "(If reshoring required) Required reshoring {{reshoring was/was not}} observed to be installed immediately after the removal of the formwork.",
+    "title": "Formwork - Removal - Reshoring",
+    "author": "",
+    "date": "",
+    "tags": "Formwork, Formwork Removal",
+    "id": "FW-R-03",
+    "isConfigured": false,
+    "configuredParagraphText": null
+  },
+  {
+    "paragraph": "(If any formwork removal or reshoring discrepancies were noted) The general contractor's superintendent, {{superintendent}}, (state full name) was informed of the following discrepancies: {{formwork removal - noncompliance list}}, and the following action was observed: {{formwork removal - actions list}}.",
+    "title": "Formwork - Removal - NC",
+    "author": "",
+    "date": "",
+    "tags": "Formwork, Formwork Removal, Noncompliance, NC",
+    "id": "FW-R-NC",
+    "isConfigured": false,
+    "configuredParagraphText": null
   }
 ]
