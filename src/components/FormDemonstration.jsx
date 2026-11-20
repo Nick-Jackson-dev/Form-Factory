@@ -98,8 +98,8 @@ function renderAnswerField(paragraph, field, fieldIndex, answers, setAnswers) {
       : [];
     return (
       <fieldset className="demonstration-radio" key={answerKey}>
-        <legend>{question}</legend>
-        <p>{label}</p>
+        <legend>{label}</legend>
+        <p>{question}</p>
         {tooltip.trim() && (
           <p className="demonstration-tooltip">{tooltip.trim()}</p>
         )}

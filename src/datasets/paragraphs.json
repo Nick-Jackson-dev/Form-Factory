@@ -264,7 +264,7 @@
         "start": 233,
         "end": 278,
         "text": "before - list of joint locations observed",
-        "question": "Locaitons",
+        "question": "Locations",
         "formData": {
           "type": "textarea",
           "label": "List locations where pre-weld / fit-up inspection  was performed",
