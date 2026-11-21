@@ -377,5 +377,16 @@
     "id": "FW-R-NC",
     "isConfigured": false,
     "configuredParagraphText": null
+  },
+  {
+    "paragraph": "So long and thanks for all the fish.",
+    "title": "Close Out - FL",
+    "author": "",
+    "date": "",
+    "tags": "Florida, Closeout",
+    "id": "FL-CO",
+    "isConfigured": true,
+    "configuredParagraphText": "So long and thanks for all the fish.",
+    "inputFields": []
   }
 ]

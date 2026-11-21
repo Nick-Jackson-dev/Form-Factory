@@ -4,6 +4,7 @@
     "name": "Masonry Grout Observation and Sampling",
     "category": "Corporate",
     "createdAt": "2026-11-20T01:22:37.243Z",
+    "updatedAt": "2026-11-20T16:35:09.462Z",
     "paragraphs": [
       {
         "paragraph": "The grout pour height planned for today is {{grout lift height in feet}}ft. The grout lifts are planned to be {{grout lift height in feet}}ft, this {{is/is not}} in conformance with Table 7 of the TMS 602. The cells to be grouted {{fins were/were not}} visually observed to have mortar fins of less than 1/2 inch. Obstructions and/or unsuitable materials {{unsuitable materials were/were not}} found. Prior to the placement of grout, vertical and horizontal reinforcing steel, bar spacers, and joint reinforcing were observed and appeared {{reinforcing to be/ to not be}} installed in conformance with the project drawings/shop drawings. {{elaborate on details}}. The cells to be grouted were checked for cleanliness and to confirm that mortar fins larger than 0.5 inches were not present. Clean-outs {{cleanouts were/were not}} provided at each reinforced cell for grout heights in excess of 5' 4\". The cells observed {{cells ready appeared/did not appear}} to be ready for grout placement.",
@@ -226,6 +227,19 @@
         ],
         "groupName": "Observation",
         "order": 1
+      },
+      {
+        "paragraph": "So long and thanks for all the fish.",
+        "title": "Close Out - FL",
+        "author": "",
+        "date": "",
+        "tags": "Florida, Closeout",
+        "id": "FL-CO",
+        "isConfigured": true,
+        "configuredParagraphText": "So long and thanks for all the fish.",
+        "inputFields": [],
+        "groupName": "General",
+        "order": 2
       }
     ]
   },
